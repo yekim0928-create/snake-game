@@ -106,8 +106,63 @@ h1 {
   margin-left: 6px;
 }
 
+.score-box.pop span {
+  animation: score-pop 0.25s ease;
+}
+
+@keyframes score-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); color: #ffd54f; }
+  100% { transform: scale(1); }
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: #1e2530;
+  background: #ffd54f;
+  border-radius: 10px;
+  vertical-align: middle;
+  animation: badge-pulse 0.9s ease-in-out infinite;
+}
+
+@keyframes badge-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15); opacity: 0.75; }
+}
+
 .canvas-wrap {
   position: relative;
+}
+
+.canvas-wrap.shake {
+  animation: canvas-shake 0.35s ease;
+}
+
+@keyframes canvas-shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-6px, 3px); }
+  40% { transform: translate(5px, -4px); }
+  60% { transform: translate(-4px, -2px); }
+  80% { transform: translate(4px, 3px); }
+}
+
+.canvas-wrap.flash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 82, 82, 0.45);
+  border-radius: 4px;
+  animation: canvas-flash 0.35s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes canvas-flash {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 #game-canvas {
@@ -143,6 +198,11 @@ h1 {
 .final-score {
   font-size: 1.3rem;
   margin-top: 8px;
+}
+
+.final-stats {
+  color: #9aa5b1;
+  font-size: 0.95rem;
 }
 
 .high-score-note {
