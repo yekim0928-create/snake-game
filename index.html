@@ -29,8 +29,8 @@
   <!-- 메인 게임 화면 -->
   <section id="game-screen" class="screen hidden">
     <div class="hud">
-      <div class="score-box">현재 점수 <span id="score">0</span></div>
-      <div class="score-box">최고 점수 <span id="high-score">0</span></div>
+      <div class="score-box" id="score-box">현재 점수 <span id="score">0</span></div>
+      <div class="score-box" id="high-score-box">최고 점수 <span id="high-score">0</span><span id="high-score-badge" class="badge hidden">NEW!</span></div>
       <div class="score-box">레벨 <span id="level">1</span></div>
     </div>
     <div class="canvas-wrap">
@@ -46,6 +46,7 @@
   <section id="gameover-screen" class="screen hidden">
     <h1>게임 오버</h1>
     <p class="final-score">최종 점수: <span id="final-score">0</span></p>
+    <p class="final-stats">도달 레벨 <span id="final-level">1</span> · 몸 길이 <span id="final-length">3</span></p>
     <p class="high-score-note" id="new-high-note">최고 점수 갱신!</p>
     <button id="restart-btn" class="btn">다시하기</button>
   </section>
