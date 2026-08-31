@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>지렁이 게임 (Snake Game)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 시작 화면 -->
+  <section id="start-screen" class="screen">
+    <h1>🐍 지렁이 게임</h1>
+    <p class="subtitle">Snake Game</p>
+    <div class="instructions">
+      <p><strong>조작법</strong></p>
+      <p>방향키(↑ ↓ ← →) : 이동</p>
+      <p>Space : 일시정지 / 재개</p>
+      <p>Enter : 게임오버 후 재시작</p>
+      <p class="hint">※ 레벨이 오를수록 속도가 빨라집니다</p>
+    </div>
+    <label class="obstacle-toggle">
+      <input type="checkbox" id="obstacle-mode-checkbox">
+      장애물 모드 켜기
+    </label>
+    <button id="start-btn" class="btn">시작하기</button>
+  </section>
+
+  <!-- 메인 게임 화면 -->
+  <section id="game-screen" class="screen hidden">
+    <div class="hud">
+      <div class="score-box">현재 점수 <span id="score">0</span></div>
+      <div class="score-box">최고 점수 <span id="high-score">0</span></div>
+      <div class="score-box">레벨 <span id="level">1</span></div>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="game-canvas" width="400" height="400"></canvas>
+      <div id="pause-overlay" class="overlay hidden">
+        <p>일시정지</p>
+        <p class="overlay-sub">Space bar로 재개</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 게임오버 화면 -->
+  <section id="gameover-screen" class="screen hidden">
+    <h1>게임 오버</h1>
+    <p class="final-score">최종 점수: <span id="final-score">0</span></p>
+    <p class="high-score-note" id="new-high-note">최고 점수 갱신!</p>
+    <button id="restart-btn" class="btn">다시하기</button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
